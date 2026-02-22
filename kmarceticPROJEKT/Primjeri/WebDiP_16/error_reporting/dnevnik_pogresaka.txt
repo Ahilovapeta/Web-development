@@ -1,0 +1,4 @@
+E:\Servisi\xampp\htdocs\PHP_Primjeri\error_reporting\primjer05.php 24 Djeljenje s nulom! 08.11.2012 19:06:03
+E:\Servisi\xampp\htdocs\PHP_Primjeri\error_reporting\primjer05.php 24 Djeljenje s nulom! 08.11.2012 18:07:20
+E:\Servisi\xampp\htdocs\PHP_Primjeri\error_reporting\primjer05.php 24 Djeljenje s nulom! 08.11.2012 18:19:57
+E:\Servisi\xampp\htdocs\PHP_Primjeri\error_reporting\primjer05.php 24 Djeljenje s nulom! 08.11.2012 18:26:50

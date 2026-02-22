@@ -1,0 +1,87 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Programiranje za Web : JavaScript - Ajax primjer broj 5</title>
+        <meta charset="utf-8">
+    </head>
+    <body> 
+
+        <script type="text/javascript">
+            var xmlHttp = createXmlHttpRequestObject();
+
+            function createXmlHttpRequestObject()
+            {
+                var xmlHttp;
+                try {
+                    xmlHttp = new XMLHttpRequest();
+                } catch (e) {
+                    var XmlHttpVersions = new Array('MSXML2.XmlHttp', 'Microsoft.XmlHttp');
+                    for (var i = 0; i < XmlHttpVersions.length && !xmlHttp; i++) {
+                        try {
+                            xmlHttp = new ActiveXObject(XmlHttpVersions[i]);
+                        }
+                        catch (e) {
+                        }
+                    }
+                }
+                if (!xmlHttp)
+                    alert("Problem kod kreiranja XMLHttpRequest objekta.");
+                else
+                    return xmlHttp;
+            }
+
+            function dajPodatke()
+            {
+                if (xmlHttp) {
+                    try {
+                        if (xmlHttp.readyState == 4 || xmlHttp.readyState == 0) {
+                            xmlHttp.open("GET", "ajax_5.php", true);
+                            xmlHttp.onreadystatechange = preuzmiPodatke;
+                            xmlHttp.send(null);
+                        } else {  // ako je XMLHttpRequest objekt zauzet...
+                        }
+                    } catch (e) {
+                        alert("Problem kod povezivanja na server:\n" + e.toString());
+                    }
+                }
+            }
+
+            function preuzmiPodatke()
+            {
+                if (xmlHttp.readyState === 4) {
+                    if (xmlHttp.status === 200) { // samo ako je HTTP status "OK"
+                        try {
+                            alert("Stizu podaci");
+                            prikaziPodatke();
+                        } catch (e)
+                        {
+                            alert(e.toString());
+                        }
+                    } else {
+                        alert("Problem kod preuzimanja podataka:\n" + xmlHttp.statusText);
+                    }
+                }
+            }
+
+            function prikaziPodatke()
+            {
+                var response = xmlHttp.responseText;
+
+                if (response.indexOf("ERRNO") >= 0
+                        || response.indexOf("error") >= 0
+                        || response.length === 0)
+                    throw(response.length === 0 ? "Prazan odgovor servera." : response);
+
+                var inHTML = response;
+
+                var oSuggest = document.getElementById("cilj");
+                oSuggest.innerHTML = inHTML;
+            }
+        </script>
+
+        <form name="forma">
+            <a href="javascript:dajPodatke()">Prikaži</a>
+        </form>
+        <div id="cilj"></div>
+    </body>
+</html>

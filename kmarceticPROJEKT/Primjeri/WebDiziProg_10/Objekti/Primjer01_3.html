@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : Tablice - Primjer broj 01_3</title>
+        <meta charset="utf-8">
+    </head>
+    <body>    
+        <table border="1">
+            <caption>Stanje robe na skladištu</caption>
+            <tr id="red" class="red_1">
+                <td>Šifra</td>
+                <td>Naziv</td>
+                <td>Količina</td>
+                <td>Cijena</td>
+            </tr>
+            <tr id="red" class="red_2">
+                <td>747851025010</td>
+                <td>Internet Info</td>
+                <td>1</td>
+                <td>100</td>
+            </tr>
+            <tr id="red" class="red_3">
+                <td>401997601419</td>
+                <td>iomega ZIP</td>
+                <td>4</td>
+                <td>95</td>
+            </tr>
+        </table>
+
+        <script type="text/javascript">
+            document.write("<br><b>Redovi u tablici:</b><br>");
+            var t = document.getElementById("red");
+            document.write("Naziv klase " + t.className + "<br>");
+        </script>
+
+        <noscript>
+        Preglednik NE može izvršti JavaScript!
+        </noscript>
+
+    </body>
+</html>
+

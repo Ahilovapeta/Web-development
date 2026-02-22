@@ -1,0 +1,29 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 04_3</title>
+        <meta charset="utf-8">
+        <style type="text/css">
+            .zuta { background: yellow; }
+            .plava { background: blue; }
+            .zelena { background: green; }
+        </style>
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function novaBoja(boja)
+            {
+                var t = document.getElementById("test");
+                t.className = boja;
+            }
+        </script>
+
+        <div id="test">
+            Promjeni boju pozadine u <a href="javascript:novaBoja('zuta')">žutu</a>.<br>
+            Promjeni boju pozadine u <a href="javascript:novaBoja('plava')">plavu</a>.<br>
+            Promjeni boju pozadine u <a href="javascript:novaBoja('zelena')">zelenu</a>.<br>
+        </div>
+
+    </body>
+</html>

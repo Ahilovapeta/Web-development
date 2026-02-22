@@ -1,0 +1,36 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 04_7</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            var obrada = false;
+            function misIznad()
+            {
+                if(obrada)  return;
+                var obrada = true;
+                var s = document.getElementById("foi");
+                s.width = Math.round(s.width / 2);
+                s.height = Math.round(s.height / 2);
+                var obrada = false;
+            }
+
+            function misVan()
+            {
+                if(obrada)  return;
+                var obrada = true;
+                var s = document.getElementById("foi");
+                s.width = Math.round(s.width * 2);
+                s.height = Math.round(s.height * 2);
+                var obrada = false;
+            }
+        </script>
+
+        <img id="foi" src="FOI-title-cro.GIF" onmouseover="misIznad();" onmouseout="misVan();">
+
+    </body>
+</html>
+

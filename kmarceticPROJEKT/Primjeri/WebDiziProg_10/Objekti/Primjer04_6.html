@@ -1,0 +1,53 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 04_6</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            var timer = null;
+            var sp = 100;
+
+            function scroll()
+            {
+                if (sp < -250)
+                    sp = 100;
+                sp--;
+                var s = document.getElementById("sctext");
+                s.style.top = sp + "px";
+                timer = setTimeout('scroll()', 50);
+            }
+
+            function stani()
+            {
+                if (timer !== null) {
+                    clearTimeout(timer);
+                    timer = null;
+                }
+            }
+
+            function kreni()
+            {
+                if (timer === null) {
+                    scroll();
+                }
+            }
+
+            window.onload = scroll;
+        </script>
+
+        <div style="position: absolute; overflow: hidden; top: 100px; left: 100px; width: 200px; height: 100px; background-color: yellow;"
+             onmouseover="stani();" onmouseout="kreni();">
+            <span id="sctext" style="position: relative; top: 100px; left: 0px; width: 200px; height: 100px;">
+                Na studentskim izborima, koji se održavaju svake druge godine, studenti svake studijske godine 
+                <a href="http://www.foi.hr">matičnog fakulteta </a>
+                biraju svog predstavnika u Fakultetsko vijeće. 
+                Fakultetsko vijeće je stručno vijeće nekog fakulteta koje, izmedu ostalog predlaže nove obrazovne, znanstvene i 
+                stručne programe, te daje mišljenje o prijedlozima novih nastavnih i obrazovnih programa na sveučilištu. 
+            </span>
+        </div>
+
+    </body>
+</html>

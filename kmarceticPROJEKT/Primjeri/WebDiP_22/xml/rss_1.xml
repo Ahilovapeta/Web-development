@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<rss version="2.0">
+  <channel>
+    <title>Web novosti</title>
+    <link>http://arka.foi.hr/WebDiP/</link>
+    <description>Web stranica WebDiP kolegija.</description>
+    <language>en-us</language>
+      <item>
+      <description>God. 2011/2012. - vjezba br. 1</description>
+      <copyright>Copyright 2011 D.Kermek</copyright> 
+      <pubDate>March, 07 2011 12:15:00 GMT</pubDate>
+      <link>http://arka.foi.hr/WebDiP/2011/vjezbe_01/</link>
+      </item>
+      <item>
+      <description>God. 2011/2012. - vjezba br. 2</description>
+      <copyright>Copyright 2011 D.Kermek</copyright> 
+      <pubDate>March, 14 2011 12:15:00 GMT</pubDate>
+      <link>http://arka.foi.hr/WebDiP/2011/vjezbe_02/</link>
+      </item>
+      <item>
+      <description>God. 2011/2012. - vjezba br. 3</description>
+      <copyright>Copyright 2011 D.Kermek</copyright> 
+      <pubDate>March, 21 2011 12:15:00 GMT</pubDate>
+      <link>http://arka.foi.hr/WebDiP/2011/vjezbe_03/</link>
+      </item>
+      <item>
+      <description>God. 2011/2012. - pridruzivanje projekata za grupe</description>
+      <copyright>Copyright 2011 D.Kermek</copyright> 
+      <pubDate>March, 28 2011 12:15:00 GMT</pubDate>
+      <link>http://arka.foi.hr/WebDiP/2011/vjezbe_04/</link>
+      </item>
+  </channel>
+</rss>

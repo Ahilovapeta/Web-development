@@ -1,0 +1,76 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 06_2</title>
+        <meta charset="utf-8">
+        <style type=text/css>
+            .ok { background: white; color: black }
+            .krivo  { background: red; color: black }
+        </style>        
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function provjeri(pForma)
+            {
+                var pogreska = false;
+                var odabrani = new Array();
+                var j = 0;
+                if (pForma.naziv.value.length < 5)
+                {
+                    alert("Niste upisali dovoljno znakova!");
+                    pForma.naziv.className = "krivo";
+                    pForma.naziv.focus();
+                    pogreska = true;
+                } else {
+                    pForma.naziv.className = "ok";
+                }
+                for (i = 0; i < pForma.preglednik.options.length; i++)
+                {
+                    if (pForma.preglednik.options[i].selected &&
+                            pForma.preglednik.options[i].value !== "-1") {
+                        odabrani[j++] = pForma.preglednik.options[i].text;
+                    }
+                }
+                if (j < 2) {
+                    alert("Niste odabrali dovoljno preglednika!");
+                    pForma.preglednik.className = "krivo";
+                    if (!pogreska) {
+                        pForma.preglednik.focus();
+                        pogreska = true;
+                    }
+                } else {
+                    pForma.preglednik.className = "ok";
+                }
+
+                if (pogreska) {
+                    return false;
+                }
+                else
+                {   
+                    var tekst = "";
+                    for(i=0;i < odabrani.length;i++) {
+                        tekst = tekst + odabrani[i] + "\n";
+                    }
+                    alert("Odabrani preglednici;\n" + tekst);
+                    return true;
+                }
+            }
+        </script>
+
+        <form name="obrazac" action="Primjer06_ok.html" onsubmit="return provjeri(this);">
+            Naziv tvrtke: <input name="naziv" class="ok" size="30" maxLength="30"><br>
+            Koristi preglednike: 
+            <select id="preglednik" name="preglednik" multiple="multiple" size="3">
+                <option value="-1" selected="selected">== Odaberi preglednike ==</option>
+                <option value="0">Internet Explorer</option>
+                <option value="1">Firefox</option>
+                <option value="2">Chrome</option>
+                <option value="3">Opera</option>
+                <option value="4">Safari</option>
+            </select><br> 
+            <input type="submit" value=" Upiši ">
+        </form>    
+
+    </body>
+</html>

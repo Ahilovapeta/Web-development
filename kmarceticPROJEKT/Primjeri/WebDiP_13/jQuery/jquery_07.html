@@ -1,0 +1,64 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Programiranje za Web : JavaScript - jQuery primjer broj 7</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+        <script type="text/javascript" src="https://cdn.datatables.net/s/dt/jq-2.1.4,dt-1.10.10/datatables.min.js"></script>             
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/s/dt/jq-2.1.4,dt-1.10.10/datatables.min.css"/>        
+        <meta charset="utf-8">
+        <style> 
+            .v_1 {
+                color: green;
+            }
+            .v_2 {
+                color: blue;
+            }
+            .v_3 {
+                background-color: maroon;	
+            }
+            .t_1 {
+                background-color: #e0e0e0;	
+            }
+            .t_2 {
+                background-color: #ffffff;	
+            }
+        </style>         
+    </head>
+    <body> 
+        <script type="text/javascript">
+            function dajPodatke()
+            {
+                $.ajax({
+                    url: 'jquery_05.php',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (json) {
+                        var inHTML = '<table id="predmeti" class="display"><thead><tr><th>Studij</th><th>Šifra</th><th>Naziv</th></tr></thead><tbody>';
+                        $.each(json, function (i, k) {
+                            inHTML += '<tr><td>' + k.studij + "</td><td>" + k.sifra + '</td><td>' +
+                                    k.naziv + '</td></tr>';
+                        });
+                        inHTML += '</tbody></table>';
+                        $('#cilj')[0].innerHTML = inHTML;
+
+                        $('#predmeti').dataTable(
+                                {
+                                    "aaSorting": [[0, "asc"], [1, "asc"], [2, "asc"]],
+                                    "bPaginate": true,
+                                    "bLengthChange": true,
+                                    "bFilter": true,
+                                    "bSort": true,
+                                    "bInfo": true,
+                                    "bAutoWidth": true
+                                });
+                    }
+                })
+            }
+        </script> 
+
+        <form name="forma">
+            <a href="javascript:dajPodatke()">Prikaži</a>
+        </form>
+        <div id="cilj"></div>  
+    </body>
+</html>

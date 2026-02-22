@@ -1,0 +1,51 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Programiranje za Web : JavaScript - jQuery primjer broj 5</title>
+        <meta charset="utf-8">
+        <style> 
+            .v_1 {
+                color: green;
+            }
+            .v_2 {
+                color: blue;
+            }
+            .v_3 {
+                background-color: maroon;	
+            }
+            .t_1 {
+                background-color: #e0e0e0;	
+            }
+            .t_2 {
+                background-color: #ffffff;	
+            }
+        </style>         
+    </head>
+    <body> 
+        <script type="text/javascript" src="jquery.js"></script>  
+        <script type="text/javascript">
+            function dajPodatke()
+            {
+                $.ajax({
+                    url: 'jquery_05.php',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(json) {
+                        var inHTML = '<select id="kolegij" name="kolegij" size="20">';
+                        $.each(json, function(i, k) {
+                            inHTML += '<option value="' + k.studij + "#" + k.sifra + '">' +
+                                    k.studij + " / " + k.naziv + '</option>';
+                        });
+                        inHTML += '</select>';
+                        $('#cilj')[0].innerHTML = inHTML;
+                    }
+                });
+            }
+        </script> 
+
+        <form name="forma">
+            <a href="javascript:dajPodatke()">Prikaži</a>
+        </form>
+        <div id="cilj"></div>
+    </body>
+</html>

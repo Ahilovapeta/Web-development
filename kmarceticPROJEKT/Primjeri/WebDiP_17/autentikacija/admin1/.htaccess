@@ -1,0 +1,4 @@
+AuthType Basic
+AuthUserFile E:/Servisi/xampp/htdocs/WebDiP/WebDiP_17/autentikacija/admin1/korisnici.txt
+AuthName "WebDiP - admin1 - Administracija sustava"
+Require valid-user

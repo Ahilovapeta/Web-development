@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 01</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function provjeri() {
+                var re = new RegExp(document.obrazac.predlozak.value, document.obrazac.zastavice.value);
+                var ok = re.test(document.obrazac.tekst.value);
+                if (!ok)
+                {
+                    alert("Tekst ne poklapa predložak!");
+                    return false;
+                }
+                else {
+                    alert("OK!");
+                    return true;
+                }
+            }
+        </script>
+
+        <form name="obrazac">
+            Ulazni tekst <input name="tekst" value="Programiranje za Web"><br>
+            Predložak <input name="predlozak"><br>
+            Zastavice <input name="zastavice"><br>
+            <input type="button" value=" Provjeri " onclick="provjeri();">
+        </form>    
+
+    </body>
+</html>

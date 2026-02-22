@@ -1,0 +1,37 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 06</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function provjeri()
+            {
+                var broj = parseInt(document.obrazac.broj.value);
+                if (isNaN(broj))
+                {
+                    alert("Niste upisali broj!");
+                    return false;
+                } else if (broj != document.obrazac.broj.value) {
+                    alert("Niste upisali samo broj!");
+                    return false;
+                }
+                else if (broj < 1 || broj > 5)
+                {
+                    alert("Niste upisali broj u intervalu 1-5!");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+
+        <form name="obrazac" action="Primjer06_ok.html" onsubmit="return provjeri();">
+            Upiši broj 1-5
+            <input name="broj"><br>
+            <input type="submit" value=" Upiši ">
+        </form>    
+        
+    </body>
+</html>

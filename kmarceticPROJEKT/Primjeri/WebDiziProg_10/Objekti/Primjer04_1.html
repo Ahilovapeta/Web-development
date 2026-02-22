@@ -1,0 +1,21 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 04_1</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            document.write("Posljednja promjena dokumenta: " + document.lastModified + "<br>");
+
+            function izvorniKod()
+            {
+                location = "view-source:" + document.location.href;
+            }
+        </script>
+
+        <a href="javascript:izvorniKod()">Pregled izvornog koda dokumenta</a>.<br>
+
+    </body>
+</html>

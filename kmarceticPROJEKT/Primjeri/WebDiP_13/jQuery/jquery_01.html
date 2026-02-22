@@ -1,0 +1,86 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Programiranje za Web : JavaScript - jQuery primjer broj 1</title>
+        <meta charset="utf-8">
+        <style> 
+            .v_1 {
+                color: green;
+            }
+            .v_2 {
+                background-color: yellow;	
+            }
+            .v_3 {
+                background-color: maroon;	
+            }
+            .t_1 {
+                background-color: #ff0000;	
+            }
+            .t_2 {
+                background-color: #ffffff;	
+            }
+        </style>         
+    </head>
+    <body> 
+        <script type="text/javascript" src="jquery.js"></script>  
+        <script type="text/javascript">
+            function akcija_1() {
+                $('a').addClass('v_1');
+            }
+            function akcija_2() {
+                $('a[id*=v_]').addClass('v_2');
+            }
+            function akcija_3() {
+                $('a[id*=v_]:odd').addClass('v_3');
+            }
+            function akcija_4() {
+                $('a[id*=v_]:even').attr('target', '_blank');
+            }
+            function akcija_5() {
+                $('<br>').insertAfter('a[id*=v_]:even');
+            }
+            function akcija_6() {
+                $('table[id=automobili] tr:nth-child(even)').addClass('t_1');
+            }
+            function akcija_7() {
+                var element = $('img#foi');
+                element.width(element.width() * 2);
+                element.height(element.height() * 2);
+            }
+        </script> 
+
+        <h1>jQuery - Primjer 1</h1>
+        <a id="a_01" href="javascript:akcija_1()">Akcija 1</a><br>
+        <a id="a_02" href="javascript:akcija_2()">Akcija 2</a><br>
+        <a id="a_03" href="javascript:akcija_3()">Akcija 3</a><br>
+        <a id="a_04" href="javascript:akcija_4()">Akcija 4</a><br>
+        <a id="a_05" href="javascript:akcija_5()">Akcija 5</a><br>
+        <a id="a_06" href="javascript:akcija_6()">Akcija 6</a><br>
+        <a id="a_07" href="javascript:akcija_7()">Akcija 7</a><br>
+        <hr>
+        <div id='veze'>
+            <a id="v_01" href="jquery_01.html">Veza na 1. dokument</a><br>
+            <a id="v_02" href="jquery_02.html">Veza na 2. dokument</a><br>
+            <a id="v_03" href="jquery_03.html">Veza na 3. dokument</a><br>
+            <a id="v_04" href="jquery_04.html">Veza na 4. dokument</a><br>
+        </div>	
+        <hr>
+        <p>Sukladno odluci rektora o raspisivanju izbora za Studentski zbor Sveucilišta u Zagrebu i studentskih zborova njegovih sastavnica, izbori za Studentski zbor održat će se 5. i 6. svibnja 2010. </p>
+        <hr>
+        <table id='automobili'>
+            <caption>Lista automobila</caption>
+            <thead><tr><th>R.br</th><th>Proizvodac</th><th>Marka</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>VW</td><td>Passat</td></tr>
+                <tr><td>2</td><td>BMW</td><td>320d</td></tr>
+                <tr><td>3</td><td>Peugeot</td><td>407</td></tr>
+                <tr><td>4</td><td>Renault</td><td>Laguna</td></tr>
+                <tr><td>5</td><td>Toyota</td><td>Yaris</td></tr>
+            </tbody>
+        </table>
+        <hr>
+        <img id='foi' src='foi_logo.jpg'/>
+        <hr>
+        <div id="konzola"></div>
+    </body>
+</html>

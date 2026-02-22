@@ -1,0 +1,436 @@
+#OPISPROJEKTA
+Glazbeno emitiranje
+ Kratak opis projekta:
+ Sustav omogućuje planiranje emitiranja glazbenih želja radio postaje.
+ Uloge:
+  Neregistrirani korisnik
+  Registrirani korisnik
+  Moderator / Voditelj radio stanice
+  Administrator / Urednik radio stanice
+ Detaljne upute:
+ Administrator 
+ Kreira radio postaje (Otvoreni, Megaton, …) i dodjeljuje moderatore radio postaji.
+  Kreira kategorije pjesama (rock, pop, jazz,  ….), obavezno unosi naziv i opis.
+  Odobrava ili odbija zahtjeve za dodavanjem nove pjesme. Pjesme koje odobri stavlja u neku
+ kategoriju.
+  Pregledava statistike zahtjeva za glazbenom željom (prihvaćenih/odbijenih) u nekom
+ razdoblju uz mogućnost da se odabere postaja i onda se dobiju podaci po pjesmi.
+ Moderator
+  Kreira termine emitiranja gdje navodi datum i vrijeme početka i završetka emitiranja.
+  Pregledava i prihvaća/odbija zahtjeve za glazbenom željom korisnika. Prihvaćen/odbijen
+ zahtjev za glazbenom željom ima datum i vrijeme prihvaćanja/odbijanja. Ne može odobriti
+ zahtjev, ukoliko korisnik predlaže novu pjesmu, sve dok pjesmu ne odobri administrator.
+  Dodaje pjesme u termin emitiranja iz popisa prihvaćenih glazbenih želja. Ukoliko ima više
+ zahtjeva za istom pjesmom ona se u popisu prikazuje samo jednom. Pjesme se sortiraju
+ silazno prema broju glasova.
+ Registrirani korisnik
+  Kreira zahtjeve za glazbenom željom pri čemu obavezno odabire termin emitiranja, može
+ odabrati postojeću pjesmu ili predlaže novu pjesmu. Ako predlaže novu pjesmu mora unijeti
+ naziv, opis, trajanje pjesme  (u sekundama) i postaviti zvuk, automatski se šalje zahtjev
+ administratoru.
+  Pregledava zahtjeve za glazbenom željom sa statusom (prihvaćena, odbijena od
+ administratora, odbijena od moderatora).
+  Vidi popis pjesama u listi za emitiranje i može glasovati za jednu pjesmu u jednom terminu
+ sve do početka emitiranja.
+ Neregistrirani korisnik
+  Može pretraživati pjesme uz mogućnost filtriranja po kategoriji pjesme. Svaki element ima
+ dvije poveznice na kategoriju i pjesmu.
+  Vidi informacije o pjesmi sa zvukom.
+  Vidi informacije o kategoriji pjesme.
+
+ #OPĆEUPUTE
+ Projektna dokumentacija – ak. god. 2023./2024. - V1.0 
+Zajednička funkcionalnost svim projektima 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+Neregistrirani korisnik - je korisnik koji nema korisnički račun na sustavu. Članom 
+sustava može postati u slučaju registracije na sustav kod registracije obavezno se 
+unose osobni podaci o korisniku, lozinka i potvrda lozinke.  Korisnik se smatra 
+registriranim tek nakon aktivacije računa putem aktivacijske poruke elektroničke 
+pošte (link za aktivaciju vrijedi 7 sati). Svaki neregistrirani korisnik prilikom prve 
+posjete stranici mora prihvatiti uvjete korištenja koji se odnose na bilježenje 
+podataka u kolačiće i to se bilježi u kolačić (koji traje 2 dana) tako da nije potrebno 
+svaki puta potvrđivati. 
+Registrirani korisnik - je korisnik koji ima kreiran i aktiviran korisnički račun. Prijava se 
+sastoji od jednog unosa korisničkog imena i lozinke. U slučaju tri neuspješna unosa (za 
+redom), korisniku se zaključava pristup sustavu; u tom slučaju  se  aktiviranje 
+korisničkog računa obavlja od strane administratora sustava. U slučaju uspješne 
+prijave na sustav, kreira se korisnička sesija koja traje do isteka vremena podešenog 
+od strane administratora ili do odjave korisnika sa sustava. Registrirani korisnik ima 
+sva prava koja ima neregistrirani korisnik. 
+Moderator - ima sva prava koja ima i registrirani korisnik. 
+Kod svih uloga – na svakom dijelu projekta gdje postoji kreiranje novih objekata (npr. 
+kategorije, korisnici, itd.) mora se napraviti i ažuriranje i pregled 
+Administrator - ima sva prava koja imaju sve prethodno definirane uloga na sustavu 
+te uz to ima CRUD (unos, ažuriranje, pregled) kontrole (vlastito rješenje, pojedinačno 
+za svaku tablicu) nas svim podacima u sustavu. Također ima mogućnost uvid u log 
+sustava (pogledaj točku 9) kao i pretraživanje istog prema datumu (vremenski 
+interval), tipu log zapisa i korisniku. Administrator vidi popis blokiranih korisnika i 
+može odabranog korisnika deblokirati. Administrator može resetirati uvjete korištenje 
+te se time svim korisnicima javlja opet poruka o prihvaćanju uvjeta korištenja (stavka 
+1). Administrator ima mogućnosti konfiguriranja aplikacije (npr. trajanje kolačića, broj 
+redaka za straničenje, i sl.). 
+Straničenje - svaki ispis podataka veći od 7 mora imati straničenje. Poželjno je da se 
+broj zapisa po stranici može konfigurirati putem uloge administratora. 
+Statistika - Sve statistike moraju imati pregled za ispis, sa gumbom za print (koji 
+otvara print dijalog u browseru) (te gumbom za generiranje PDF dokumenta – za 
+dodatne bodove). Sve statistike koje se prikazuju moraju imati mogućnost sortiranja 
+po prikazanim kolonama (minimalno dvije kolone). Obavezno prikazivanje 
+statističkih podataka u obliku barem jedne vrste grafa (prema odabiru, zabranjeno 
+korištenje gotovih rješenja (PHP i JavaScript), obavezno korištenje JavaScripta i 
+Canvasa, a moguće korištenje AJAX-a). 
+8. 
+Relativne putanje - rješenje projekta mora koristiti relativne putanje. 
+9. 
+10. 
+Dnevnik rada - svaki zahtjev treba biti zapisan u dnevnik rada tzv. log aplikacije (tko, 
+kada, što radio i sl.). Obavezno zapisivanje osnovnih informacija o radu sustava u log 
+(tip prijava/odjava (korisnik, vrijeme), tip rad s bazom (korisnik, upit, vrijeme), tip 
+ostale radnje (korisnik, vrijeme, radnja)). Administrator može pogledati u traženom 
+razdoblju razne izvještaje (kronologija rada svih ili izabranog pojedinca, frekvencija 
+rada osoba i sl.) 
+Pretraživanje i sortiranje - svaki tabelarni prikaz mora imati omogućeno pretraživanje 
+i sortiranje po minimalno dva stupca. 
+Opće upute 
+11. 
+12. 
+13. 
+14. 
+15. 
+16. 
+17. 
+Autentikacija - treba biti provedena vlastitom metodom s bazom podataka. Potrebna 
+je validacija podataka na korisničkoj i poslužiteljskoj strani. Osigurati sigurnost i 
+zaštititi od automata kod registracije korisnika. Poželjno je da se pamte podaci zadnje 
+uspješne prijave (korisničko ime). Detaljnije upute o prijavi opisane su u točki 2. 
+Lozinke – potrebno je sve lozinke u bazu podataka spremati u dva stupca. Prvi u 
+čitljivom obliku i drugi u kriptiranom obliku korištenjem SHA1 ili SHA256 algoritma za 
+izračunavanja sažetka (eng. Hash) i primjenom soli (eng. Salt). Čitljiv oblik se koristi 
+samo iz praktičnih razloga za vrijeme obrane projekta. 
+HTTPS – prijava mora ići preko sigurne linije tj. preko HTTPS protokola. Ostatak 
+projekta ne mora biti preko HTTPS-a. 
+Zaštita XSS i SQL ubacivanje (eng. SQL injection) – za dodatne bodove napravite 
+osnovu zaštitu u cijelom projektu za XSS koristeći filter_input kod unosa i 
+htmlspecialchars kod ispisa i zaštitu za SQL ubacivanja korištenjem pripremljenih 
+upita (eng. Prepare statements). 
+Korisničko sučelje - treba biti realizirano uz pomoć AJAX-a koji će preuzimati podatke 
+s poslužitelja (preporučujemo XML ili JSON, varijanta s HTML-om donosi manje 
+bodova). jQuery može se koristiti kod određenih dijelova projekta, veće korištenje 
+donosi više bodova. Za preglede kataloga podataka i ostale preglede potrebno je 
+primjenjivati straničenje (pogledaj točku 6). Poželjna je personalizacija i 
+pomoć/olakšanje rada korisnika (npr. više CSS-ova). 
+Podaci u bazi podataka - glavni katalozi podataka (npr. korisnici, obiteljska stabla, 
+nekretnine, vozila, dijelovi, oprema i sl.) trebaju sadržavati više od 20 pojedinačnih 
+elemenata. Ostale tablice podataka trebaju imati više 30 pojedinačnih elemenata. 
+Virtualno vrijeme - rad aplikacije temelji se na virtualnom vremenu koje polazi od 
+stvarnog vremena na poslužitelju koje se korigira za određeni pomak vremena. 
+Jedinica vremena kod pomaka je 1 sat. Administrator aplikacije jedini može obaviti 
+usklađivanje vremena, npr. treba pomaknuti za 7 dana naprijed pa je pomak 168 sati. 
+Kod pomaka u nazad  za 7 dana (prošlost) radi se o -168 sati. Nakon što administrator 
+obavi usklađivanje vremena, sve aktivnosti vežu se uz novo virtualno vrijeme. 
+Preporučuju se posebna funkcija kojom će se dobivati virtualno vrijeme i koja će se 
+koristiti kod svih vremenskih uspoređivanja. Redoslijed koraka je sljedeći: 
+▪ podešavanje 
+pomaka 
+vremena 
+obavlja 
+se 
+http://barka.foi.hr/WebDiP/pomak_vremena/vrijeme.html.  
+upisom 
+adrese 
+▪ preuzimanje pomaka vremena obavlja se čitanjem podataka s adrese 
+http://barka.foi.hr/WebDiP/pomak_vremena/pomak.php?format=xml 
+ili 
+http://barka.foi.hr/WebDiP/pomak_vremena/pomak.php?format=json. To je 
+xml ili json datoteka jednostavne strukture. Preuzimanje podataka za pomak 
+vremena treba obaviti prema XML ili JSON formatu, a zatim aplikacija treba 
+spremiti pomak vremena, u bazu podataka ili datoteku. To se obavlja samo po 
+zahtjevu administratora. 
+▪ postavljanje virtualnog vremena na bazi stvarnog vremena na poslužitelju i 
+pomaka vremena. To se obavlja samo po zahtjevu administratora. Od sada 
+aplikacija radi s virtualnim vremenom.  
+18. 
+19. 
+20. 
+21. 
+22. 
+Instalacija - rješenje treba biti instalirano na računalu barka.foi.hr. Pristup ostalim 
+studentima treba biti zabranjen 
+Podaci - se pohranjuju u MySQL bazu podataka pod nazivom WebDiP2023xnn (nn je 
+broj studenta  01 <= nn <= 300). Za studente će biti kreirane potrebne baze podataka 
+i 
+dodijeljene potrebne privilegije za rad s bazom podataka. Studenti će dobiti 
+potrebne informacije za bazu podataka. 
+Direktorij - na kojem je smješteno projektno rješenje treba biti WebDiP2023xnn (nn 
+je broj studenta  01 <= nn <= 300) u direktoriju /var/www/WebDiP/2023_projekti. 
+Studenti će dobiti poruku s potrebnim informacijama za smještaj projektnog rješenja. 
+Na direktoriju projektnog rješenja smiju se nalaziti samo skripte i ostali podaci vezani 
+uz projektno rješenje. 
+Direktorij privatno - treba biti zaštićen .htaccess datotekom pri čemu u njoj treba 
+postojati korisnik s istim korisničkim imenom i lozinkom kao i pristup do baze 
+podataka (pogledaj točku 16). Skripta privatno/korisnici.php treba ispisati sve 
+korisnike, njihove lozinke u čitljivom obliku i vrstu. Pristup do skripte nije ograničen 
+na korisnike aplikacije. 
+Dokumentacija - Naziv datoteke treba biti dokumentacija.html i njoj se pristupa iz 
+početne stranice projektnog rješenja. Dokumentacija projektnog rješenja sastoji se 
+od: 
+a. opis projektnog zadatka 
+b. opis projektnog rješenja 
+c. bitne odrednice projektnog rješenja (ERA model) 
+d. popis i opis skripata, mapa mjesta, navigacijski dijagram 
+e. popis i opis korištenih tehnologija i alata 
+f. 
+popis i opis vanjskih (tuđih) modula/biblioteka i njihovo korištenje u skriptama i sl. 
+23. 
+O autoru – Naziv datoteke treba biti o_autoru.html i njoj se pristupa sa početne 
+stranice projektnog rješenja. Stranica mora imati sliku (kao u indeksu), ime, prezime, 
+broj indeksa i  mail (sa linkom koji otvara slanje maila). Ostatak stranice sadrži 
+podatke prema želji. 
+Pristup obrani projekta 
+• prijaviti se na jedan od objavljenih termina za obranu projekta 
+• instalirati rješenje projekta na računalo barka.foi.hr prema prethodnim uputama 
+• donijeti sa sobom prijenosno računalo na kojem će se izvršavati projekt. Računalo 
+treba imati instalirano minimalno 2 preglednika (Chrome, IE, Firefox, Opera,...) jer će 
+se paralelno izvršavati kroz 2 preglednika. Računalo treba imati instaliranu 
+programsku podršku za pristup Eduroam bežičnoj mreži i osigurati da radi za vaše 
+korisničke podatke. 
+• potrebno je popuniti cijeli obrazac za projekt, ispisati ga, potpisati i donijeti na 
+obranu projektnog rješenja. Student koji ne popuni obrazac do početka obrane 
+izgubiti će dio ostvarenih bodova. 
+• potrebno je popuniti cijeli (samoprocjena) obrazac za ocjenjivanje projekta, ispisati 
+ga, potpisati i donijeti na obranu projektnog rješenja.  Student koji ne popuni obrazac 
+do početka obrane izgubiti će dio ostvarenih bodova. 
+• cjelovito projektno rješenje i dokumentacija  (struktura direktorija) uključujući 
+eksport baze podataka u datoteku pod nazivom WebDiP2023xnn.sql (nn je broj 
+studenta  01 <= nn <= 300) trebaju biti spremljeni u zip datoteku i donijeti na samu 
+obranu. Studenti će predati unaprijed pripremljen zip dokument na Moodle nakon 
+uspješne obrane projektnog rješenja. 
+• pripremiti scenarij svoje prezentacije rješenja tijekom koje će se proći svi bitni 
+elementi. Nastavnik će postavljati pitanja za određene elemente kada je to potrebno. 
+• doći minimalno 10 min prije termina pred kabinet nastavnika i pripremiti računalo za 
+rad 
+• nakon obrane dok su još u kabinetu ponovo zabraniti pristup projektu ostalim 
+studentima te ga NE SMIJU više otključavati! 
+
+Obrazac za ocjenu projekta na predmetu "Web dizajn i programiranje" 
+ak. god. 2023./2024. – v1.0 
+Ime i prezime studenta/ice: ________________________________ 
+Naziv projekta: __________________________________________ Grupa vježbi: _______ 
+R. br. Pitanje Kategorija Bodovi Ostvareno Ukupno Od 
+1 Registracija: 
+Provjera korisničkog imena (AJAX)1 0,5  
+ 3,0 
+CAPTCHA2 0,5  
+Validacija klijent (min 5)3 0,5  
+Validacija poslužitelj (min 5)4 0,5  
+E-mail aktivacija5 0,5  
+.htaccess ispis korisnika6 0,5  
+2 Prijava: 
+Pamćenje prijavljenog korisnika7 0,3  
+ 2,0 
+Prijava putem HTTPS-a8 0,3  
+Uspješna odjava sa sustava9 0,3  
+Zaključavanje korisničkog računa10 0,5  
+Zaboravljena lozinka11 0,6  
+3 Rad sustava: 
+Pretraživanje sa straničenjem12 2,0  
+ 11,0 
+AJAX (XML, JSON)13 3,5  
+Pomak vremena14 2,0  
+Dnevnik15 1,0  
+Prilagođavanje mediju i dizajn16 1,2  
+Kolačić za uvjete korištenja17 0,3  
+Sortiranje stupaca18 1,0  
+4 Neregistrirani 
+korisnik: 
+Pretraživanje i filtriranje19 1,5  
+ 3,0 Informacije o pjesmi sa zvukom20 1,0  
+Informacije o kategoriji pjesme21 0,5  
+5 Registrirani korisnik: 
+Kreiranje/ažuriranje zahtjeva za 
+glazbenom željom22 1,5  
+ 4,0 Pregled zahtjeva sa statusom23 1,0  
+Pregled pjesama i glasovanje24 1,5  
+6 Moderator: 
+Kreiranje/ažuriranje termina 
+emitiranja25 1,5  
+ 4,5 Pregledavanje i rad sa zahtjevima26 1,5  
+Dodavanje pjesme u termin 
+emitiranja i sortiranje pjesma27 1,5  
+7 Administrator: 
+Otključavanje, blokiranje 
+korisničkog računa28 1,0  
+ 9,5 
+Konfiguracija sustava29 1,0  
+Pregled i pretraživanje dnevnika30 1,0  
+Kreiranje/ažuriranje i dodjela31 1,5  
+Odobravanje/odbijanje zahtjeva32 0,5  
+Statistika zahtjeva glazbenih želja33 1,0  
+Statistika rada sustava34 1,5  
+Statistike grafički prikazi35 2,0  
+8 Posebne osobine:36 
+Smarty37 3,0  
+ 7,0 
+Angular JS38 3,5  
+Generiranje PDF dokumenata39 1,0  
+SEO poveznice40 1,0  
+Zaštita XSS i SQL ubacivanje41 1,0  
+9 Pogreške u radu:42 
+ 
+    
+10 Dokumentacija:43 
+ 
+   2,0 
+11 Dizajn:44 
+ 
+   2,0 
+12 Programski kod:45 
+ 
+   2,0 
+13 Prezentacija:46 
+ 
+   2,0 
+14 Završni komentar:47 
+ 
+    
+15 Sada treba student zaključati projekt. Ukoliko je obrana prošla uspješno i 
+napraviti prijenos ZIP datoteke na Moodle. Obavljeno (zaokružiti) 
+DA NE 
+Zbroj   45,0 
+Stimulacija Opis:  % 
+Penalizacija Opis:  % 
+Ukupno Opis: maksimalno moguće 45 bodova  45,0 
+ 
+Datum: ________________                                                      Potpis:   _____________________ 
+ 
+  
+VAŽNO: 
+• Za potpis potrebno je 15 bodova. Stimulacija se računa nakon što se skupe bodovi za 
+potpis. 
+• U tablici su prikazani maksimalni brojevi bodova za pojedinu kategoriju. Stvarni broj 
+bodova za pojedinu kategoriju ovisi o razini implementacije te kategorije u projektu. Kod 
+određenih kategorija student ne može dobiti maksimalni broj bodova ukoliko nije 
+implementirana kompletna funkcionalnost zadatka. 
+• Kategorije pod rednim brojevima 10, 11 12 i 13 maksimalno mogu nositi 50% od 
+ostvarenih bodova iz ostalih obaveznih kategorija (ne uključujući kategoriju posebne 
+osobine). Npr. ako se skupi 12 bodova iz obaveznih dijelova iz ovih kategorija ukupno se 
+može dobiti 6 bodova. 
+• Kako bi mogli imati doradu u prvih 7 kategorija potrebno je skupiti barem 7,5 bodova i 
+ispuniti uvjete iz modela praćenja. 
+• U broj bodova za stjecanje uvjeta za potpis NE ubrajaju se bodovi iz kategorija 
+„Dokumentacija“ i „Prezentacija“. 
+• Iz kategorije 8 „Posebne osobine“ maksimalno je moguće ostvariti 7 bodova.  
+• Ne može se ostvariti više od 45 bodova u cijelom projektu zbrajanjem svih kategorija i 
+stimulacija. 
+• Nije potrebno nositi na obranu opis projekta i objašnjenja bodova iz ove i sljedeće 
+stranice. 
+1Provjera da li postoji korisničko ime u bazi podataka putem AJAX-a. 
+2Provjera kontrolnog niza znakova za sprečavanje automata (koristiti gotova rješenja npr. Google reCAPTCHA). 
+3Provjera unesenih podataka na strani klijenta (minimalno 5 različitih vrsta provjera). Minimalan broj znakova za 
+korisničko ime, lozinku, potvrdu lozinke, struktura email adrese i sl. Ista vrsta na različitim elementima se broji 
+kao jedna implementacija. 
+4Iste provjere kao i kod validacije na korisničkoj strani. Vidi prethodnu fusnotu. 
+5Potvrda registracije s aktivacijskim kodom koji vrijedi npr. 7 sati ili prema konfiguracijskim parametrima. 
+Kontrola se provodi kada nije obavljena aktivacija. 
+6Kontrola pristupa do skripte za ispis svih korisnika (korisničko ime, prezime, ime, email, lozinka). Za pristup do 
+skripte ispisa svih korisnika nije potrebna prijava unutar aplikacije. Za detalje pogledati 21. točku u općim 
+uputama za projekt. 
+7Pamćenje posljednjeg, uspješno prijavljenog korisničkog imena u kolačić (NE lozinke) i automatski unos istog u 
+polje korisničko ime kod sljedeće prijave. Polje „Zapamti me“ mora biti označeno u suprotnom korisničko ime se 
+ne pamti. 
+8Prijava u sustav preko sigurne linije tj. HTTPS protokola. Stranica prijave mora uvijek koristiti HTTPS i u slučaju 
+manipulacije URL adrese. Za detalje pogledati 13. točku u općim uputama za projekt. 
+9Odjava sa sustava i brisanje sesije. Kolačić prijavljenog korisničkog imena (ako postoji) se ne briše kod odjave 
+jer funkcionalnost gubi svoj smisao! 
+10 Nakon n (npr. 3 ili prema konfiguracijskim parametrima) neuspješnih uzastopnih prijava, korisnički račun se 
+treba zaključati. Administrator jedino može otključati korisnički račun. 
+11 Slanje email poruke s novom nasumice generiranom lozinkom. 
+12 Vlastito rješenje pretraživanja podataka te ispisa po stranicama (prva, prethodna, sljedeća, zadnja) za npr. 5 
+elemenata, tj. prema konfiguracijskim parametrima. Moguće je koristiti DataTables, ali upotreba istog donosi 
+maksimalno 0,1 bodova. Potrebno je implementirati na minimalno 4 tabličnih prikaza. Napomena: Napravite si 
+posebnu klasu za strančarenje kako ne bi trebali ponavljati kod u svim tablicama. Jednostavno uključite istu na 
+svim mjestima. 
+13 Preuzimanje podataka s poslužitelja bez osvježavanja korisničkog ekrana (XML – 3.5 , JSON – 3.5, HTML - 1). 
+HTML varijanta donosi manje bodova! Boduje se isključivo vlastito rješenje implementirano kroz potpunu 
+realizaciju uloge administrator ili uloga moderator i registrirani korisnik koje realizira funkcionalnost AJAX-a 
+(jQuery AJAX metoda ili ručno; NE DataTables, AutoComplete i ostali dodaci (engl. plugin) koji u sebi imaju 
+uključen AJAX). AJAX provjera korisničkog imena ovdje se ne prizna. 
+14 Svi vremenski podaci uspoređuju se s virtualnim vremenom (virtualno vrijeme = stvarno vrijeme poslužitelja + 
+pomak vremena). Podaci se u tablice i dnevnik bilježe s virtualnim vremenom. Pomak vremena u broju sati može 
+biti: + ili –. Za detalje pogledati 17. točku u općim uputama za projekt. 
+15 Bilježenje svih relevantnih podataka u bazu podataka kroz sve skripte (registracija korisnika, uspješno i 
+neuspješno prijavljivanje, zaključavanje korisničkog računa, zahtjev za lozinkom, upiti nad bazom podataka, 
+promjena podataka korisnika, ključni podaci projekta i sl.). Za detalje pogledati 9. točku u općim uputama. 
+16 Vlastito rješenje koje u cijelom projektu realizira funkcionalnost prilagođavanja mediju: ekran, širina, visina, 
+orijentacija (1 bod) i pregled za ispis (engl. print) kod statistika (0.2 boda). 
+17 Kolačić za pamćenje uvjeta korištenja opisano u 1. točki i 5. točki u općim uputama za projekt. 
+18 Sortiranje barem 2 stupaca u minimalno 4 tablice realizirana putem vlastitog PHP koda i SQL upita. DataTables 
+rješenje se ovdje ne prizna. 
+19 Funkcionalnost pretraživanja pjesme (0.5 boda), filtriranja po kategoriji pjesme (0.5 boda) i poveznice na 
+kategoriju i pjesmu (0.5 boda) opisana u 1. točki kod uloge neregistrirani korisnik u opisu projekta. 
+20 Funkcionalnost pregleda informacija o pjesmi (0.5 boda) sa zvukom (0.5 boda), opisana u 2. točki kod uloge 
+neregistrirani korisnik u opisu projekta. 
+21 Funkcionalnost pregleda informacija o kategoriji pjesme (0.5 boda), opisana u 3. točki kod uloge neregistrirani 
+korisnik u opisu projekta. 
+22 Funkcionalnost kreiranja zahtjeva (0.5 boda) i ažuriranja (0.5 boda) uz odabir postojeće pjesme ili predlaganje 
+nove pjesme (0.5 boda), opisana u 1. točki kod uloge registrirani korisnik u opisu projekta. 
+23 Funkcionalnost pregleda zahtjeva za glazbenom željom sa statusom (1 bod), opisana u 2. točki kod uloge 
+registrirani korisnik u opisu projekta. 
+24 Funkcionalnost pregleda popisa pjesama u listi za emitiranje (0.5 boda) i glasovanje za jednu pjesmu u jednom 
+terminu sve do početka emitiranja(1 bod) opisana u 3. točki kod uloge registrirani korisnik u opisu projekta. 
+25.Funkcionalnost kreiranja termina za emitiranje uz navođenje datuma i vremena početka te završetka 
+emitiranja (1 bod) i ažuriranje emitiranja (0.5 boda), opisana u 1. točki kod uloge moderatora u opisu projekta. 
+26 Funkcionalnost pregleda zahtjeva za glazbenom željom korisnika (0.5 boda), prihvaćanje ili odbijanje zahtjeva 
+za glazbenom željom sukladno uvjetima (1 bod), opisana u 2. točki kod uloge moderatora u opisu projekta. 
+27 Funkcionalnost dodavanja pjesme u termin emitiranja iz popisa prihvaćenih glazbenih želja uz uvjet da ako ima 
+više zahtjeva za istom pjesmom ona se prikazuje samo jednom (1 bod), sortiranje pjesama silazno prema broju 
+glasova (0.5 boda), opisana u 3. točki kod uloge moderatora u opisu projekta. 
+28Pregled zaključanih korisničkih računa (0.5 boda), otključavanje/blokiranje pojedinog korisničkog računa po 
+izboru (0.5 boda). 
+29Konfiguriranje postavki aplikacije na primjer: straničenje (broj redaka), broj neuspješnih prijava, vrijeme 
+trajanja sesije i još minimalno 2 opcije. Ovo ne uključuje pomak vremena, jer se posebno boduje. Postavka se 
+mora koristiti u aplikaciji (0.2 boda po opciji). Za detalje pogledati 5. točku u općim uputama za projekt. 
+30Pregled (0.5 boda) i pretraživanje (0.5 boda) podataka iz dnevnika. Za detalje pogledati 9. točku u općim 
+uputama za projekt. 
+31Funkcionalnost kreiranja radio postaje i kategorije pjesme (0.4 boda)/pregleda (0.3 boda) i dodjele moderatora 
+radio postaji (0.3 boda) te ažuriranja podataka (0.5 boda). Za detalje pogledati 1. i 2. točku kod uloge 
+administrator u opisu projekta. 
+32 Funkcionalnost odobravanja ili odbijanja zahtjeva za novom pjesmom. Za detalje pogledati 3. točku kod uloge 
+administrator u opisu projekta. 
+33 Funkcionalnost pregleda statistike zahtjeva za glazbenom željom (prihvaćenih/odbijenih) u nekom razdoblju 
+uz mogućnost odabira postaje. Za detalje pogledati 4. točku kod uloge administrator u opisu projekta. 
+34 Funkcionalnost prikaza statistike u obliku tablice (1 bod) i sortiranja po najmanje 2 stupca (0.5 boda) kod uloge 
+administrator. Za detalje pogledati 7. točku u općim uputama za projekt. 
+35 Grafički prikazi kod statistika (prijava/odjava, rad s bazom, ostale radnje) kod uloge administrator. Jedna vrsta 
+grafa (1 bod), više vrsta grafa (2 boda). Za detalje pogledati 7. točku u općim uputama za projekt. 
+36 Dodatni bodovi za posebne osobine. Maksimalno je moguće ostvariti 7 bodova. Ne može se ostvariti više od 
+45 bodova u cijelom projektu zbrajanjem svih kategorija i stimulacija. 
+37 Korištenje predložaka Smarty u cijelom projektu. Ne mogu se ostvariti svi bodovi ako Smarty predložak nije 
+ispravno korišten. Ispravno korištenje znači da u PHP datotekama nema nikakvog HTML-a. (npr. svaki ispis neke 
+liste se u PHP-u sprema u niz i uz pomoć Smarty petlje ispisuje na ekran sa željenim oblikovanjem). 
+38 Korištenje Angular razvojnog okvira u cijelom projektu (bodovi za AJAX se tada ne dobivaju). Samo studenti 
+koji su dobili minimalno 3.5 bodova iz 3 zadaće (bez procjene) smiju koristiti Angular u projektu. 
+39 Generiranje PDF dokumenata kod statističkih prikaza. Za detalje pogledati 7. točku u općim uputama za projekt. 
+40 Korištenje SEO poveznica optimiziranih za tražilice u cijelom projektu. 
+41 Zaštita od XSS napada (0.5 boda) koristeći filter_input kod unosa i htmlspecialchars kod ispisa. Zaštita od 
+napada SQL ubacivanjem (0.5 boda) koristeći pripremljene upite (engl. prepare statements). Zaštita treba biti 
+implementirana u cijelom projektu. 
+42 Negativni bodovi ukoliko pogreška nije utvrđena i uključena u dokumentaciju. Ili nisu ispunjeni obrasci: obrazac 
+za ocjenu projekta - samoprocjena (-1) i obrazac za projekt (-1) prije obrane projekta. 
+43 Stranica o autoru u HTML formatu (o_autoru.html): ime, prezime, br. iksice, mail, slika (kao na osobnoj 
+iskaznici) i sl. Stranica dokumentacije projekta u HTML formatu (dokumentacija.html): opis projektnog zadatka, 
+opis projektnog rješenja, dijagram slučajeva korištenja s ulogama (navigacijski dijagram), shema baze podataka 
+(ERA model), popis i opis skripata i datoteka od kojih se sastoji projekt, mapa mjesta, popis i opis korištenih 
+tehnologija i alata, popis i opis korištenih vanjskih izvora (moduli/biblioteke) i njihovo korištenje u skriptama, opis 
+završenosti projekta, popis uočenih problema u radu i sl. 
+44 Dizajn rješenja, više se boduje vlastiti dizajn od preuzetog i izmijenjenog. Ne uključuje prilagođavanje mediju i 
+dizajn. 
+45 Čitljivost i dokumentiranost programskog koda, razumijevanje programskog koda. 
+46 Kvaliteta prezentacije rješenja koju je potrebno obaviti unutar 30 min tako da se prođu bitni elementi iz 
+projektnog zadatka. 
+47 Za internu upotrebnu nastavnika. 

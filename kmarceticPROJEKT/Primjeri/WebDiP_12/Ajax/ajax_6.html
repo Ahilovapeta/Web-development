@@ -1,0 +1,111 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Programiranje za Web : JavaScript - Ajax primjer broj 6</title>
+        <meta charset="utf-8">
+    </head>
+    <body> 
+
+        <script type="text/javascript">
+            var xmlHttp = createXmlHttpRequestObject();
+
+            function createXmlHttpRequestObject()
+            {
+                var xmlHttp;
+                try {
+                    xmlHttp = new XMLHttpRequest();
+                } catch (e) {
+                    var XmlHttpVersions = new Array('MSXML2.XmlHttp', 'Microsoft.XmlHttp');
+                    for (var i = 0; i < XmlHttpVersions.length && !xmlHttp; i++) {
+                        try {
+                            xmlHttp = new ActiveXObject(XmlHttpVersions[i]);
+                        }
+                        catch (e) {
+                        }
+                    }
+                }
+                if (!xmlHttp)
+                    alert("Problem kod kreiranja XMLHttpRequest objekta.");
+                else
+                    return xmlHttp;
+            }
+
+            function dajPodatke(naziv)
+            {
+                if (xmlHttp) {
+                    try {
+                        if (xmlHttp.readyState == 4 || xmlHttp.readyState == 0) {
+                            xmlHttp.open("GET", "ajax_6.php?naziv=" + naziv, true);
+                            xmlHttp.onreadystatechange = preuzmiPodatke;
+                            xmlHttp.send(null);
+                        } else {  // ako je XMLHttpRequest objekt zauzet...
+                        }
+                    } catch (e) {
+                        alert("Problem kod povezivanja na server:\n" + e.toString());
+                    }
+                }
+            }
+
+            function preuzmiPodatke()
+            {
+                if (xmlHttp.readyState === 4) {
+                    if (xmlHttp.status === 200) { // samo ako je HTTP status "OK"
+                        try {
+                            alert("Stizu podaci");
+                            prikaziPodatke();
+                        } catch (e)
+                        {
+                            alert(e.toString());
+                        }
+                    } else {
+                        alert("Problem kod preuzimanja podataka:\n" + xmlHttp.statusText);
+                    }
+                }
+            }
+
+            function prikaziPodatke()
+            {
+                var response = xmlHttp.responseText;
+
+                if (response.indexOf("ERRNO") >= 0
+                        || response.indexOf("error") >= 0
+                        || response.length === 0)
+                    throw(response.length === 0 ? "Prazan odgovor servera." : response);
+
+                response = xmlHttp.responseXML.documentElement;
+
+                var nameArray = new Array();
+                nameArray = pripremiPodatke(response.getElementsByTagName("name"));
+
+
+                var inHTML = '<select id="kolegij" name="kolegij" size="20">';
+
+                for (i = 0; i < nameArray.length; i++) {
+                    inHTML += '<option value="' + nameArray[i][0] + "#" + nameArray[i][1] + '">' + 
+                            nameArray[i][0] + " / " + nameArray[i][2] + '</option>';
+                }
+                inHTML += '</select>';
+                var oSuggest = document.getElementById("cilj");
+                oSuggest.innerHTML = inHTML;
+            }
+
+            function pripremiPodatke(resultsXml)
+            {
+                var resultsArray = new Array();
+                for (i = 0; i < resultsXml.length; i++) {
+                    var $studij = resultsXml.item(i).getAttribute("studij");
+                    var $sifra = resultsXml.item(i).getAttribute("sifra");
+                    var $naziv = resultsXml.item(i).firstChild.data;
+                    var $podaci = new Array($studij, $sifra, $naziv);
+                    resultsArray[i] = $podaci;
+                }
+                return resultsArray;
+            }
+        </script>
+
+        <form name="forma">
+            Naziv kao: <input id="naziv" name="naziv" maxlength="20" onkeyup="dajPodatke(this.value);">
+        </form>
+        <div id="cilj"></div>
+    </body>
+</html>

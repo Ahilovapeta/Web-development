@@ -1,0 +1,4 @@
+AuthType Basic
+AuthName "Zaštićeno područje"
+AuthUserFile /var/www/WebDiP/2023_projekti/WebDiP2023x007/privatno/.htpasswd
+Require valid-user

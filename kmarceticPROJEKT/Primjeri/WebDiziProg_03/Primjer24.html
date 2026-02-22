@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CSS primjer 24.</title>
+        <meta charset="utf-8">            
+        <style type="text/css">
+            .resetka {
+                display: grid;
+                grid-template-columns: auto auto auto;
+                grid-gap: 10px;
+                background-color: #2196F3;
+                padding: 10px;
+            }
+            .resetka > div {
+                background-color: rgba(255, 255, 255, 0.8);
+                text-align: center;
+                padding: 20px 0;
+                font-size: 30px;
+            }
+            .spojiStupce {
+                grid-column: 1 / span 2;
+                grid-row: 1;
+            }
+            .spojiRetke {
+                grid-row: 1 / span 3;
+            }
+           .spojiSveStupce {
+                grid-column: 1 / span 3;
+            }    
+           .stupac_1 {
+                grid-column: 1;
+                grid-row: 5;
+            }               
+           .stupac_2 {
+                grid-column: 2;
+                grid-row: 5;
+            }               
+           .stupac_3 {
+                grid-column: 3;
+                grid-row: 5;
+            }               
+        </style>
+    </head>
+    <body>
+        <div class="resetka">
+            <div class="spojiStupce">1</div>
+            <div class="spojiRetke">2</div>
+            <div>3</div>  
+            <div>4</div>
+            <div>5</div>
+            <div>6</div>
+            <div class="spojiSveStupce">7</div>  
+            <div class="stupac_3">8</div>
+            <div class="stupac_2">9</div>
+            <div class="stupac_1">10</div>
+        </div>
+    </body>
+</html>

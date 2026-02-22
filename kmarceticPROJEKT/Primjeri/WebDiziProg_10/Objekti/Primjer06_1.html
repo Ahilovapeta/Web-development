@@ -1,0 +1,48 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 06_1</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function postavi(vrijednost)
+            {
+                document.obrazac.odgovor.value = vrijednost;
+            }
+
+            function provjeri(pForma)
+            {
+                var nema = true;
+                for (i = 0; i < pForma.preglednik.length; i++)
+                {
+                    if (pForma.preglednik[i].checked)
+                        nema = false;
+                }
+                if (nema)
+                {
+                    alert("Niste odabrali!");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+
+        <form name="obrazac" action="Primjer06_ok.html" onsubmit="return provjeri(this);">
+            Odaberi preglednik:<br>
+            <input type="radio" name="preglednik" onclick="postavi(this.value);"
+                   value="Ch">Chrome<br>
+
+            <input type="radio" name="preglednik" onclick="postavi(this.value);"
+                   value="Ff">Firefox<br>
+
+            <input type="radio" name="preglednik" onclick="postavi(this.value);"
+                   value="Op">Opera<br>
+
+            <input name="odgovor"><br>
+            <input type="submit" value=" Upiši ">
+        </form>    
+
+    </body>
+</html>

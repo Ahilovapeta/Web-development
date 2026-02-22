@@ -1,0 +1,51 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Programiranje za Web : JavaScript - jQuery primjer broj 6</title>
+        <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css">        
+        <meta charset="utf-8">
+        <style> 
+            .v_1 {
+                color: green;
+            }
+            .v_2 {
+                color: blue;
+            }
+            .v_3 {
+                background-color: maroon;	
+            }
+            .t_1 {
+                background-color: #e0e0e0;	
+            }
+            .t_2 {
+                background-color: #ffffff;	
+            }
+        </style>         
+    </head>
+    <body> 
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>      
+        <script type="text/javascript">
+            $(document).ready(function () {
+                var gradovi = new Array();
+
+                $.getJSON("jquery_05.php",
+                        function (data) {
+                            $.each(data, function (key, val) {
+                                console.log(val.naziv);
+                                gradovi.push(val.naziv);
+                            });
+                        });
+
+                $('#naziv').autocomplete({
+                    source: gradovi
+                });
+            });
+        </script> 
+
+        <form name="forma">
+            Naziv: <input name="naziv" id="naziv">
+        </form>
+        <div id="cilj"></div>
+    </body>
+</html>

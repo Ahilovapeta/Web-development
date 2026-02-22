@@ -1,0 +1,95 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 03_4</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            var imena = ["Pero", "Mato", "Ivo", "Biba", "Lena", "Mia"];
+            var gradovi = new Array("Varaždin", "Čakovec", "Zagreb", "Split", "Rijeka", "Osijek");
+            ispisi(imena);
+            imena.sort();
+            ispisi(imena);
+            gradovi.reverse();
+            ispisi(gradovi);
+            var povezani = gradovi.join(";");
+            document.write("<br>" + povezani + "<br>");
+            var mjesano = imena.concat(gradovi);
+            mjesano.sort();
+            ispisi(mjesano);
+            
+            function ispisi(niz) {
+                document.write("<br>");
+                for (n in niz) {
+                    document.write(n + ". => " + niz[n] + "<br>");
+                }
+            }
+            
+            var osobe = [{ime: "Pero", prezime: "Kos", visina: 180, spol: 1},
+                {ime: "Mato", prezime: "Zec", visina: 183, spol: 1},
+                {ime: "Ivo", prezime: "Vrana", visina: 173, spol: 1},
+                {ime: "Biba", prezime: "Zec", visina: 165, spol: 0},
+                {ime: "Lena", prezime: "Vrana", visina: 178, spol: 0},
+                {ime: "Mia", prezime: "Kos", visina: 168, spol: 0}
+            ];
+
+            ispisiOsobe(osobe);
+            osobe.sort(function(a,b) {return a["visina"] - b["visina"];});
+            ispisiOsobe(osobe);
+            
+            function ispisiOsobe(niz) {
+                document.write("<br><pre>");
+                for (n in niz) {
+                    document.write(n + ". => " + niz[n].prezime + " \t" + niz[n].ime + " \t" + niz[n].visina + "\n");
+                }
+                document.write("</pre>");
+            }
+            
+            var sada = new Date();
+            document.write(sada.toString() + "<br>");
+            document.write(sada.getTime() + "<br>");
+            nulti = new Date(sada.setTime(0));
+            document.write(sada.toString() + "<br>");
+            var broj = 5.5;
+            zaokruzeno = Math.round(broj);
+            document.write(broj + " zaokruzeno = " + zaokruzeno + "<br>");
+            var min_vr = Number.MIN_VALUE;
+            var max_vr = Number.MAX_VALUE;
+            var poz_neo = Number.POSITIVE_INFINITY;
+            document.write(min_vr + " " + max_vr + " " + poz_neo + "<br>");
+            var manje = Number.MAX_VALUE < Number.POSITIVE_INFINITY;
+            var jednako = Number.MAX_VALUE == Number.POSITIVE_INFINITY;
+            document.write(manje + " " + jednako + "<br>");
+            var kolegij = "Web dizajn i programiranje";
+            document.write("'" + kolegij + "' broj znakova=" + kolegij.length + "<br>");
+            document.write("'" + kolegij + "' znak na 7 mjestu=" + kolegij.charAt(7) + "<br>");
+            document.write("'" + kolegij + "' 'Web' na mjestu=" + kolegij.indexOf("Web") + "<br>");
+            document.write("'" + kolegij + "' 'j' na mjestu=" + kolegij.indexOf("j") + "<br>");
+            document.write("'" + kolegij + "' 'j' na posljednjem mjestu=" + kolegij.lastIndexOf("j") + "<br>");
+            var kraj = false;
+            var tekst = kolegij;
+            var trazi = "a";
+            var i = 1;
+            var abspoz = 0;
+            do {
+                var poz = tekst.indexOf(trazi);
+                if (poz != -1) {
+                    abspoz = abspoz + poz;
+                    document.write(i + ". pojavljivanje '" + trazi + "' u '" + kolegij + "' na mjestu " + abspoz + "<br>");
+                    tekst = tekst.substr(poz + 1);
+                    i++;
+                } else {
+                    kraj = true;
+                }
+            } while (!kraj);
+
+        </script>
+
+        <noscript>
+        Preglednik NE može izvršti JavaScript!
+        </noscript>
+
+    </body>
+</html>

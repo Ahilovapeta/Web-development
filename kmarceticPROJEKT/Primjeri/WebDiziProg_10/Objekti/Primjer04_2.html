@@ -1,0 +1,35 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 04_2</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function pregledVeza()
+            {
+                var window2 = window.open("", "Prozor_broj_4",
+                        "scrollbars=no, width=300, height=240, toolbar=yes,location=yes");
+                window2.document.write("U dokumentu postoje veze:<br>");
+                for (i = 0; i < document.links.length; i++)
+                {
+                    window2.document.write(i + ". " + document.links[i] + "<br>");
+                }
+            }
+        </script>
+
+        <a href="http://www.foi.hr">FOI</a>.<br>
+        <a href="http://www.carnet.hr">CARNet</a>.<br>
+        <a href="http://www.fer.hr">FER</a>.<br>
+        <a href="http://www.hrt.hr">HRT</a>.<br>
+        <a href="http://www.varazdin.hr">Varaždin</a>.<br>
+        <a href="http://www.google.com">Google</a>.<br>
+        <a href="http://www.cnn.com">CNN</a>.<br>
+        <a href="http://www.sisak.hr">Sisak</a>.<br>
+        <a href="http://www.zagreb.hr">Zagreb</a>.<br>
+        <br>        
+        Pregled <a href="javascript:pregledVeza()">veza</a>  u dokumentu .<br>
+
+    </body>
+</html>

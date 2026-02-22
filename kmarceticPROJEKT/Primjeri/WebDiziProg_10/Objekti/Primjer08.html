@@ -1,0 +1,273 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 08</title>
+        <meta charset="utf-8">
+        <style type=text/css>        
+            .normal { background: white; color: black }
+            .aktiv { background: red; color: black }
+            .izbor { position: absolute; top: 100px; left: 500px } 
+        </style>   
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            var maxWidth = screen.availWidth * 0.6;
+            var maxHeight = screen.availHeight * 0.6;
+            var slikaN = new Array();
+            slikaN[0] = "tomcat.gif";
+            slikaN[1] = "duke-jdbc.gif";
+            slikaN[2] = "duke_beans.gif";
+            var slika = new Array();
+            var timer = null;
+            var timerPlivaj = null;
+
+            window.status = "Priprema u tijeku!";
+
+            for (j = 0; j < slikaN.length; j++)
+            {
+                window.status = "Učitavam: " + slikaN[j];
+                ucitajSliku(slikaN[j]);
+            }
+
+            window.status = "Gotova priprema!";
+
+            function ucitajSliku(naziv)
+            {
+                var i = slika.length;
+                slika[i] = new Image();
+                slika[i].src = naziv;
+            }
+
+            function prikaziSlike()
+            {
+                var i = 0;
+                var slike = document.getElementsByTagName("img");
+                for (j = 0; j < slike.length; j++)
+                {
+                    with (slike[j])
+                    {
+                        var src = slikaN[i];
+                        i = (i + 1) % slikaN.length;
+                        style.visibility = "visible";
+                        style.position = "absolute";
+                        style.top = Math.round(Math.random() * maxHeight) + "px";
+                        style.left = Math.round(Math.random() * maxWidth) + "px";
+                    }
+                }
+            }
+
+            function sakriSlike()
+            {
+                var slike = document.getElementsByTagName("img");
+                for (j = 0; j < slike.length; j++)
+                {
+                    with (slike[j])
+                        style.visibility = "hidden";
+                }
+            }
+
+            function pomjesaj()
+            {
+                var slike = document.getElementsByTagName("img");
+                var top1 = parseInt(slike[0].style.top);
+                var left1 = parseInt(slike[0].style.left);
+                for (j = 0; j < slike.length; j++)
+                {
+                    with (slike[j])
+                    {
+                        var m = Math.round(Math.random() * slike.length);
+                        style.top = top1 + "px";
+                        style.left = left1 + "px";
+                        style.zIndex = m;
+                    }
+                }
+            }
+
+            function padajStart()
+            {
+                var slike = document.getElementsByTagName("img");
+                for (j = 0; j < slike.length; j++)
+                    start(slike[j]);
+
+                timer = setTimeout("padajStart()", 100);
+            }
+
+            function start(obj)
+            {
+                var top1 = parseInt(obj.style.top);
+                if (top1 === screen.availHeight)
+                    top1 = 0;
+                obj.style.top = top1 + 1 + "px";
+            }
+
+            function padajStop()
+            {
+                clearTimeout(timer);
+            }
+
+            function plivajStart()
+            {
+                var slike = document.getElementsByTagName("img");
+                for (j = 0; j < slike.length; j++)
+                    startPlivaj(slike[j]);
+
+                timerPlivaj = setTimeout("plivajStart()", 25);
+            }
+
+            function startPlivaj(obj)
+            {
+                var left1 = parseInt(obj.style.left);
+                if (left1 === screen.availWidth)
+                    left1 = 0;
+                obj.style.left = left1 + 1 + "px";
+            }
+
+            function plivajStop()
+            {
+                clearTimeout(timerPlivaj);
+            }
+
+            function prikaziStilSlike()
+            {
+                var slike = document.getElementsByTagName("img");
+                var window2 = window.open("", "Prozor_1", "scrollbars=yes, width=300, height=400");
+                with (slike[0])
+                    for (property in style)
+                        window2.document.writeln(property + ": " + style[property] + "<br>");
+            }
+
+            function prikaziTekst()
+            {
+                var i = 0;
+                var veze = document.getElementsByClassName("normal");
+                for (j = 0; j < veze.length; j++)
+                {
+                    with (veze[j])
+                    {
+                        innerText = slikaN[i];
+                        i = (i + 1) % slikaN.length;
+                        style.visibility = "visible";
+                    }
+                }
+            }
+
+            function sakriTekst()
+            {
+                var veze = document.getElementsByClassName("normal");                
+                for (j = 0; j < veze.length; j++)
+                {
+                    with (veze[j])
+                        style.visibility = "hidden";
+                }
+            }
+
+            function aktivirajVeze()
+            {
+                var i = 0;
+                var veze = document.getElementsByClassName("normal");                
+                for (j = 0; j < veze.length; j++)
+                {
+                    with (veze[j])
+                    {
+                        href = slikaN[i];
+                        target = "_blank";
+                        i = (i + 1) % slikaN.length;
+                    }
+                }
+            }
+
+            function aktivirajMis()
+            {
+                var veze = document.getElementsByClassName("normal");                
+                for (j = 0; j < veze.length; j++)
+                {
+                    with (veze[j])
+                    {
+                        onclick = misKlik;
+                        onmouseover = misNa;
+                        onmouseout = misSa;
+                    }
+                }
+            }
+
+            function prikaziOsobineTeksta()
+            {
+                var window2 = window.open("", "Prozor_1", "scrollbars=yes, width=300, height=400");
+                with (document.all)
+                    for (property in text[0])
+                        window2.document.writeln(property + ": " + text[0][property] + "<BR>");
+            }
+
+            function misKlik()
+            {
+                alert(this.innerText);
+                dodajMenu(this.innerText);
+            }
+
+            function misNa()
+            {
+                this.className = "aktiv";
+                this.style.cursor = "hand";
+                window.status = "Iznad: " + this.innerText;
+            }
+
+            function misSa() {
+                this.className = "normal";
+                window.status = "";
+            }
+
+            function prikaziMenu()
+            {
+                var obj = document.getElementById("izbornik");
+                obj.style.visibility = "visible";
+            }
+
+            function dodajMenu(pText)
+            {
+                var obj = document.getElementById("menu");
+                var novaO = new Option(pText, obj.length);
+                eval("obj.options[obj.length] = novaO;");
+                obj.options.selectedIndex = obj.options.length - 1;
+            }
+
+            function sakriMenu()
+            {
+                var obj = document.getElementById("izbornik");
+                obj.style.visibility = "hidden";
+            }
+
+        </script>
+
+        <a href="javascript:prikaziSlike()">Prikaži slike</a><br>
+        <a href="javascript:sakriSlike()">Sakri slike</a><br>
+        <a href="javascript:pomjesaj()">Pomješaj</a><br>
+        <a href="javascript:padajStart()">Padaj kreni</a><br>
+        <a href="javascript:padajStop()">Padaj stani</a><br>
+        <a href="javascript:plivajStart()">Plivaj kreni</a><br>
+        <a href="javascript:plivajStop()">Plivaj stani</a><br>
+        <a href="javascript:prikaziStilSlike()">Prikazi stil slike</a><br>
+        <br>
+        <a href="javascript:prikaziTekst()">Prikaži tekst</a><br>
+        <a href="javascript:sakriTekst()">Sakri tekst</a><br>
+        <a href="javascript:aktivirajVeze()">Aktiviraj veze</a><br>
+        <a href="javascript:aktivirajMis()">Aktiviraj miš</a><br>
+        <a href="javascript:prikaziOsobineTeksta()">Prikazi osobine teksta</a><br>
+        <br>
+        <a href="javascript:prikaziMenu()">Prikaži menu</a><br>
+        <a href="javascript:sakriMenu()">Sakri menu</a><br>  
+
+        <div><img src="" style="visibility: hidden;">
+            <a class="normal" style="visibility: hidden;"></a>
+        </div>
+        <div><img src="" style="visibility: hidden;">
+            <a class="normal" style="visibility: hidden;"></a>
+        </div>
+        <div><img src="" style="visibility: hidden;">
+            <a class="normal" style="visibility: hidden;"></a>
+        </div>
+        <div id="izbornik" class="izbor" style="visibility: hidden;">
+            <select id="menu"></select>
+        </div>
+    </body>
+</html>

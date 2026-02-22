@@ -1,0 +1,49 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>FOI - Web dizajn i programiranje : JavaScript - Primjer broj 07</title>
+        <meta charset="utf-8">
+    </head>
+    <body>  
+
+        <script type="text/javascript">
+            function upisi_cookie() {
+                var danas = new Date();
+                var istice = new Date();
+                var ime = document.obrazac.ime_prezime.value;
+                var trajanje = parseInt(document.obrazac.trajanje.value);
+
+                istice.setTime(danas.getTime() + 1000 * 60 * trajanje);
+                document.cookie = "WebDiP=" + ime + "; expires=" + istice.toGMTString() + ";";
+            }
+
+            window.onload = function() {
+                var trazi = "WebDiP=";
+                var kolacici = document.cookie;
+                if (kolacici.length > 0) {
+                    pocetak = kolacici.indexOf(trazi);
+
+                    if (pocetak !== -1) {
+                        kolacici = kolacici.substring(pocetak + trazi.length, kolacici.length);
+                        kraj = kolacici.indexOf(";");
+                        if (kraj === -1) {
+                            kraj = kolacici.length;
+                        }
+                        var mojKolacic = kolacici.substring(pocetak, kraj);
+                        if (mojKolacic !== null || mojKolacic.length() > 0) {
+                            alert("Kolačić: " + mojKolacic);
+                            document.obrazac.ime_prezime.value = mojKolacic;
+                        }
+                    }
+                }
+            };
+        </script>
+
+        <form name="obrazac">
+            Ime i prezime: <input name="ime_prezime" ><br>
+            Trajanje: <input name="trajanje" ><br>
+            <input type="button" value=" Upiši " onclick="upisi_cookie();">
+        </form>   
+
+    </body>
+</html>
